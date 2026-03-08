@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "password": { "type": "string" },
+        "role": { "type": "string", "enum": ["Administrateur générale", "Administrateur", "Gérant", "Employé"] },
+        "lastActivity": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["name", "email", "password", "role"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Rental vehicle information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "year": { "type": "number" },
+        "plate": { "type": "string" },
+        "status": { "type": "string" },
+        "price": { "type": "number" }
+      },
+      "required": ["brand", "model", "plate"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Customer information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" }
+      },
+      "required": ["name", "phone"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Booking details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientId": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["clientId", "vehicleId", "startDate", "endDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": "Vehicle",
+      "description": "Fleet management"
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Customer database"
+    },
+    "/reservations/{reservationId}": {
+      "schema": "Reservation",
+      "description": "Booking management"
+    },
+    "/contracts/{contractId}": {
+      "schema": "object",
+      "description": "Rental contracts"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "object",
+      "description": "Billing records"
+    },
+    "/charges/{chargeId}": {
+      "schema": "object",
+      "description": "Agency expenses"
+    },
+    "/maintenance/{maintenanceId}": {
+      "schema": "object",
+      "description": "Vehicle maintenance records"
+    },
+    "/blacklist/{blacklistId}": {
+      "schema": "object",
+      "description": "Blacklisted customers"
+    }
+  }
+}

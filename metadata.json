@@ -1,0 +1,8 @@
+{
+  "name": "GestiCar Pro 1.3",
+  "description": "Système de gestion professionnelle pour agence de location de voitures avec design glassmorphism, dashboard analytique, gestion de flotte, clients, contrats PDF interactifs et comptabilité automatisée.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
